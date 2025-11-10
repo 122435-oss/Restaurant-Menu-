@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Restaurant Menus — Breakfast, Lunch, Dinner</title>
+  <link href="styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="logo">The Copper Spoon</h1>
+    <p class="tagline">Three daily menus — handcrafted with care</p>
+  </header>
+
+  <main class="menu-grid">
+    <section class="menu breakfast" aria-labelledby="breakfast-title">
+      <div class="menu-content">
+        <h2 id="breakfast-title" class="menu-title">Breakfast</h2>
+        <p class="menu-sub">Sunrise favorites to start your day</p>
+        <ul class="items">
+          <li><span class="item-name">Buttermilk Pancakes</span><span class="price">$8.50</span></li>
+          <li><span class="item-name">Avocado Toast</span><span class="price">$7.00</span></li>
+          <li><span class="item-name">Eggs Benedict</span><span class="price">$10.00</span></li>
+          <li><span class="item-name">Greek Yogurt Bowl</span><span class="price">$6.50</span></li>
+        </ul>
+        <h3 class="section-heading">Drinks</h3>
+        <ul class="items">
+          <li><span class="item-name">Fresh Brewed Coffee</span><span class="price">$2.50</span></li>
+          <li><span class="item-name">Orange Juice</span><span class="price">$3.00</span></li>
+          <li><span class="item-name">Herbal Tea</span><span class="price">$2.00</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu lunch" aria-labelledby="lunch-title">
+      <div class="menu-content">
+        <h2 id="lunch-title" class="menu-title">Lunch</h2>
+        <p class="menu-sub">Midday classics and light plates</p>
+        <ul class="items">
+          <li><span class="item-name">Club Sandwich</span><span class="price">$11.00</span></li>
+          <li><span class="item-name">Caesar Salad</span><span class="price">$9.00</span></li>
+          <li><span class="item-name">Grilled Veggie Wrap</span><span class="price">$8.50</span></li>
+          <li><span class="item-name">Tomato Basil Soup</span><span class="price">$6.75</span></li>
+        </ul>
+        <h3 class="section-heading">Drinks</h3>
+        <ul class="items">
+          <li><span class="item-name">Iced Tea</span><span class="price">$2.50</span></li>
+          <li><span class="item-name">Lemonade</span><span class="price">$2.75</span></li>
+          <li><span class="item-name">Sparkling Water</span><span class="price">$2.00</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu dinner" aria-labelledby="dinner-title">
+      <div class="menu-content">
+        <h2 id="dinner-title" class="menu-title">Dinner</h2>
+        <p class="menu-sub">Evening fare — hearty and elegant</p>
+        <ul class="items">
+          <li><span class="item-name">Pan-Seared Salmon</span><span class="price">$18.50</span></li>
+          <li><span class="item-name">Ribeye Steak</span><span class="price">$24.00</span></li>
+          <li><span class="item-name">Mushroom Risotto</span><span class="price">$15.00</span></li>
+          <li><span class="item-name">Roasted Vegetables</span><span class="price">$9.50</span></li>
+        </ul>
+        <h3 class="section-heading">Drinks</h3>
+        <ul class="items">
+          <li><span class="item-name">House Red (glass)</span><span class="price">$7.00</span></li>
+          <li><span class="item-name">House White (glass)</span><span class="price">$7.00</span></li>
+          <li><span class="item-name">Craft Beer</span><span class="price">$5.00</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> The Copper Spoon — 123 Flavor Ave</p>
+  </footer>
+
+  <script>
+    // insert current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+:root{
+  --card-width: 400px;
+  --card-height: 550px;
+  --accent: #8b5e34;
+  --muted: #555;
+  --overlay-bg: rgba(255,255,255,0.92);
+}
+
+*{box-sizing: border-box;}
+body{
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg,#f7f2ec 0%, #fff 100%);
+  margin: 0;
+  color: #222;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  align-items:center;
+  padding: 24px;
+}
+
+.site-header{
+  text-align:center;
+  margin-bottom:18px;
+}
+.logo{
+  margin:0;
+  font-size:28px;
+  letter-spacing:1px;
+  color: var(--accent);
+}
+.tagline{
+  margin:6px 0 0;
+  color:var(--muted);
+}
+
+/* Grid containing the three menus */
+.menu-grid{
+  display:flex;
+  gap: 20px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-bottom: 24px;
+}
+
+/* Base menu card */
+.menu{
+  width: var(--card-width);
+  height: var(--card-height);
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  /* margin is used to improve layout spacing */
+  margin: 14px;
+  /* thick decorative border */
+  border: 6px solid rgba(139,94,52,0.18);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  background-color: #fff;
+  background-size: cover;
+  background-blend-mode: multiply;
+}
+
+/* unique backgrounds for each menu (images from Unsplash) */
+/* Breakfast uses background-repeat property (no-repeat) and positions the image top-right */
+.breakfast{
+  background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80');
+  background-repeat: no-repeat; /* explicit use of background-repeat */
+  background-position: top right;
+  background-color: rgba(255,248,235,0.5);
+}
+
+/* Lunch uses background-position property to center the image */
+.lunch{
+  background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80');
+  background-position: center center; /* explicit use of background-position */
+  background-color: rgba(252,250,243,0.6);
+}
+
+/* Dinner uses background-position (center bottom) so the dish is visible near the bottom */
+.dinner{
+  background-image: url('https://images.unsplash.com/photo-1543353071-087092ec393f?auto=format&fit=crop&w=1200&q=80');
+  background-position: center bottom; /* explicit use of background-position */
+  background-color: rgba(245,243,241,0.55);
+}
+
+/* The content area has padding for interior spacing */
+.menu-content{
+  width: 100%;
+  padding: 18px; /* padding used to improve the menu design */
+  background: var(--overlay-bg); /* semi-opaque overlay so text is readable on image */
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* Titles and text */
+.menu-title{
+  margin: 0 0 4px;
+  font-size:22px;
+  color: var(--accent);
+}
+.menu-sub{
+  margin: 0 0 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+.section-heading{
+  margin: 12px 0 6px;
+  font-size:14px;
+  color:var(--accent);
+  border-bottom: 1px dashed rgba(0,0,0,0.06);
+  padding-bottom:4px;
+}
+
+/* Items list */
+.items{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.items li{
+  display:flex;
+  justify-content:space-between;
+  padding:6px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  font-size:14px;
+}
+.item-name{color:#222;}
+.price{color:var(--muted);}
+
+/* Footer */
+.site-footer{
+  font-size:13px;
+  color:var(--muted);
+  margin-top: 8px;
+}
+
+/* Responsive tweak: stack menus on narrow viewports */
+@media (max-width: 950px){
+  .menu-grid{flex-direction:column; align-items:center;}
+}
